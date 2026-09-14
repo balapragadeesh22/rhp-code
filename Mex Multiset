@@ -1,0 +1,36 @@
+#include<iostream>
+#include<vector>
+using namespace std;
+void solve(){
+	int n;cin>>n;
+	vector<int> arr(n);
+	
+	vector<int> zidx;
+	for(int i=0;i<n;i++){
+		cin>>arr[i];
+		if(arr[i]==0){
+			zidx.push_back(i);
+		}
+	}
+	if(zidx.size()==1){
+		
+	 cout<<"NO"<<endl;
+	 return;
+	 }
+	string s(n,'C');
+	if(zidx.size()>0){
+	s[zidx[0]]='B';
+	for(unsigned int i=1;i<zidx.size();i++){
+		s[zidx[i]]='A';
+	}
+	
+	}
+	cout<<"YES"<<endl<<s<<endl;
+}
+int main(){
+	int tc;
+	cin>>tc;
+	while(tc--){
+		solve();
+	}
+}
