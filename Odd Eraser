@@ -1,12 +1,12 @@
 #include<iostream>
 #include<vector>
 using namespace std;
-
-int hcf(int a, int b){
-    return b==0? a : hcf(b,b%a);
+ 
+int hcf(int x, int y){
+    return y==0? x : hcf(y,x%y);
 }
-
-
+ 
+ 
 void solve(){
     int n; cin>>n;
     vector<int> arr(n);
@@ -15,7 +15,7 @@ void solve(){
     }
     cout<< hcf(arr[0],arr[n-1])<<endl;
 }
-
+ 
 int main(){
   ios::sync_with_stdio(false);
   cin.tie(nullptr);
