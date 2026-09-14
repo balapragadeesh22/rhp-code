@@ -1,0 +1,29 @@
+#include <iostream>
+#include<vector>
+#include<algorithm>
+using namespace std;
+
+void solve() {
+    int N,Q;cin>>N>>Q;
+    vector<pair<int,int>> arr(Q);
+    for(int i=0;i<Q;i++){
+    int lt,rt;cin>>lt>>rt;
+    arr[i]=make_pair(rt,lt);
+    }
+    sort(arr.begin(),arr.end());
+    int c=0,rtm=-1;
+    for(auto[rt,lt]:arr){
+        if(lt>=rtm) {
+            c++;
+            rtm=rt;
+    }
+}
+    cout<<c<<endl;
+}
+int main()
+{
+	ios::sync_with_stdio(false);
+	cin.tie(nullptr);
+	int tc=1;//cin>>tc;
+	while(tc--) solve();
+}
