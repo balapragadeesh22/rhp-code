@@ -1,0 +1,33 @@
+#include <iostream>
+#include<vector>
+#include<algorithm>
+#define ll long long int
+using namespace std;
+
+int main() {
+    int N;cin>>N;
+    vector<int> up(N),mid(N),low(N);
+    for(int i=0;i<N;i++) cin>>up[i];
+    for(int j=0;j<N;j++) cin>>mid[j];
+    for(int z=0;z<N;z++) cin>>low[z];
+    sort(up.begin(),up.end());
+    sort(mid.begin(),mid.end());
+    sort(low.begin(),low.end());
+    vector<ll> pmid(N,0);
+    for(int i=0;i<N;i++){
+        auto it = upper_bound(low.begin(),low.end(),mid[i]);
+        if(it!=low.end()){
+            pmid[i]=low.end()-it;
+        }
+    }
+    for (int i=1;i<N;i++) pmid[i]+=pmid[i-1];
+    ll ans=0;
+    for(int i=0;i<N;i++){
+        auto it=upper_bound(mid.begin(),mid.end(),up[i]);
+        if(it!=mid.end()){
+            int midx=it-mid.begin();
+            ans+=pmid[N-1]-(midx==0?0:pmid[midx-1]);
+        }
+    }
+    cout<<ans<<endl;
+}
