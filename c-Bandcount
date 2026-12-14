@@ -1,0 +1,59 @@
+import java.util.*;
+public class Main{
+	public static void main (String args[]){
+		Scanner sc=new Scanner(System.in);
+		int H=sc.nextInt();
+		int W=sc.nextInt();
+		int N=sc.nextInt();
+		int Q=sc.nextInt();
+		int row[]=new int[N];
+		int col[]=new int[N];
+		for(int i=0;i<N;i++){
+			row[i]=sc.nextInt();
+			col[i]=sc.nextInt();
+		}
+		Arrays.sort(row);
+		Arrays.sort(col);
+		for(int i=0;i<Q;i++){
+			int n=sc.nextInt();
+			int r=sc.nextInt();
+			int c=sc.nextInt();
+			if(n==1){
+				System.out.println(dist(row,r,c));
+			}
+			else{
+				System.out.println(dist(col,r,c));
+			}
+		}
+		
+		
+		
+	}
+static int dist(int[] arr,int r,int c){
+	int lb=lowerBound(arr,r);
+	int up=upperBound(arr,c);
+	return up-lb;
+}
+static int lowerBound(int[] arr, int x) {
+    int low = 0, high = arr.length;
+    while (low < high) {
+        int mid = low + (high - low) / 2;
+        if (arr[mid] < x)
+            low = mid + 1;
+        else
+            high = mid;    }
+   return low;
+}
+
+static int upperBound(int[] arr, int x) {
+    int low = 0, high = arr.length;
+    while (low < high) {
+        int mid = low + (high - low) / 2;
+        if (arr[mid] <= x)
+            low = mid + 1;
+        else
+            high = mid;
+    }
+   return low;
+}
+}
